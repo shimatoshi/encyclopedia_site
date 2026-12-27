@@ -9,8 +9,9 @@
         h1 { color: #2d5a27; }
         .nav { margin-bottom: 20px; }
         .nav a { margin-right: 15px; text-decoration: none; color: #333; font-weight: bold; }
-        .creature-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
-        .creature-card { border: 2px solid #2d5a27; padding: 15px; border-radius: 10px; text-align: center; background: white; }
+        .post-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .post-card { border: 2px solid #2d5a27; padding: 15px; border-radius: 10px; text-align: left; background: white; }
+        .post-card img { max-width: 100%; border-radius: 5px; margin-top: 10px; }
         .btn { display: inline-block; padding: 10px 20px; background: #2d5a27; color: white; text-decoration: none; border-radius: 5px; }
     </style>
 </head>
@@ -22,13 +23,16 @@
         <a href="/post" class="btn">新規投稿</a>
     </div>
     
-    <p>図鑑に登録されている生き物:</p>
-    <div class="creature-list">
-        {% for creature in creatures %}
-        <div class="creature-card">
-            <h3>{{ creature.name }}</h3>
-            <p>{{ creature.species }}</p>
-            <a href="/post{{ creature.id }}">記録を見る/投稿</a>
+    <p>最新の投稿一覧:</p>
+    <div class="post-list">
+        {% for post in posts %}
+        <div class="post-card">
+            <h3>{{ post.species_name }}</h3>
+            <p>{{ post.content }}</p>
+            <small>{{ post.location }} - {{ post.date_posted }}</small>
+            {% if post.image_path %}
+            <img src="{{ url_for('static', filename='uploads/' + post.image_path) }}" alt="post image">
+            {% endif %}
         </div>
         {% endfor %}
     </div>
