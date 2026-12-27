@@ -17,7 +17,7 @@
     <h1>記録を投稿する</h1>
     <p>見つけた生物の情報を入力してください。</p>
     
-    <form method="POST" enctype="multipart/form-data">
+    <form action="{{ url_for("post_creature") }}" method="POST" enctype="multipart/form-data">
         <div class="form-group">
             <label>種名:</label>
             <input type="text" name="species_name" placeholder="例：イノシシ、ウサギ" required>

@@ -53,7 +53,7 @@ def post_creature():
             creature = Creature(name="不明", species="不明")
             db.session.add(creature)
             db.session.commit()
-
+        
         image_path = None
         if 'image' in request.files:
             file = request.files['image']
@@ -71,7 +71,7 @@ def post_creature():
         )
         db.session.add(new_post)
         db.session.commit()
-        return redirect(url_for('index'))
+        return redirect(url_for("index"))
 
     return render_template('post_form.html')
 
