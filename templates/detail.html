@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.species_name }} - 生き物図鑑</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f0f8f0; }
+        h1 { color: #2d5a27; }
+        .detail-container { background: white; padding: 20px; border-radius: 10px; border: 2px solid #2d5a27; }
+        .detail-img { max-width: 100%; border-radius: 5px; margin: 20px 0; }
+        .back-btn { display: inline-block; padding: 10px 20px; background: #2d5a27; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>{{ post.species_name }}</h1>
+    <div class="detail-container">
+        <p><strong>場所:</strong> {{ post.location }}</p>
+        <p><strong>投稿日時:</strong> {{ post.date_posted }}</p>
+        <hr>
+        <p>{{ post.content }}</p>
+        {% if post.image_path %}
+        <img src="{{ url_for('static', filename=post.image_path.replace("uploads/", "")) }}" class="detail-img" alt="{{ post.species_name }}">
+        {% endif %}
+    </div>
+    <br>
+    <a href="/" class="back-btn">一覧に戻る</a>
+</body>
+</html>

@@ -8,6 +8,8 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['UPLOAD_FOLDER'] = 'uploads'
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MBの制限
+app.static_folder = 'uploads'
+app.static_url_path = ''
 
 db = SQLAlchemy(app)
 
@@ -59,7 +61,8 @@ def post_creature():
             file = request.files['image']
             if file.filename != '':
                 filename = f"{datetime.now().strftime('%Y%m%d%H%M%S')}_{file.filename}"
-                image_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+                # os.path.join の結果をファイルパスとして保存
+                image_path = filename
                 file.save(image_path)
 
         new_post = Post(
@@ -80,6 +83,11 @@ def mypage():
     # ユーザーID 1 の投稿を表示（簡易）
     posts = Post.query.filter_by(user_id=1).all()
     return render_template('mypage.html', posts=posts)
+
+@app.route('/post/<int:post_id>')
+def detail(post_id):
+    post = Post.query.get_or_404(post_id)
+    return render_template('detail.html', post=post)
 
 if __name__ == '__main__':
     app.run(debug=True)

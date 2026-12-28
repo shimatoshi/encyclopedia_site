@@ -26,14 +26,16 @@
     <p>最新の投稿一覧:</p>
     <div class="post-list">
         {% for post in posts %}
+        <a href="{{ url_for('detail', post_id=post.id) }}" style="text-decoration: none; color: inherit;">
         <div class="post-card">
             <h3>{{ post.species_name }}</h3>
             <p>{{ post.content }}</p>
             <small>{{ post.location }} - {{ post.date_posted }}</small>
             {% if post.image_path %}
-            <img src="{{ url_for('static', filename='uploads/' + post.image_path) }}" alt="post image">
+            <img src="{{ url_for('static', filename=post.image_path.replace("uploads/", "")) }}" alt="post image">
             {% endif %}
         </div>
+        </a>
         {% endfor %}
     </div>
 </body>
