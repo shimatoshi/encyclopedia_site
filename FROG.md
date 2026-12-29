@@ -1,0 +1,26 @@
+# encyclopedia_site の書き置き(FROG.md)
+
+frog が後で読むための、このプロジェクトの設計図です。会話の記録が消えても、これを読めばどこを触ればよいか分かるように書きます。
+
+## どこに何があるか
+uploads/ : 投稿された画像ファイル
+templates/detail.html : 投稿の詳細を表示する画面
+templates/home.html : トップページ（投稿一覧）
+templates/mypage.html : マイページ
+templates/post_form.html : 新規投稿の入力フォーム
+app.py : Flaskのバックエンド処理、DB連携、画像パスの定義
+
+## どうすればどうなるか
+画像パスの修正: app.py の static_folder と templates 内の url_for の整合性を確認する。DB内のパスに uploads/ が含まれている場合は static_folder を空にする。
+DB操作: database.db を操作する際は sqlite3 を使用し、Post テーブルのデータを更新・参照する
+
+## 直したバグと場所
+画像が表示されない問題 → DB内の画像パスとFlaskのstatic_folderの重複によるパスの不一致 → app.py の static_folder 設定と templates/home.html の path 処理を修正
+画像が404になる問題 → 画像パスの不一致（重複または不足） → templates/detail.html と app.py のパス定義を修正
+
+<!-- frog:auto ここから下は frog が確かめて書き直します(手で書いても上書きされます) -->
+## 機械が確かめた事
+- 起動: `python3 app.py &` → http://127.0.0.1:5000/(2026-12-29 に起動して開けました。frog は自分で起動して確かめます)
+- ページ: GET /, GET・POST /post, GET /mypage, GET /post/<int:post_id>
+- ファイル: app.py(94 行), database.db, templates/detail.html(30 行), templates/home.html(43 行), templates/mypage.html(34 行), templates/post_form.html(44 行), uploads/20261227032851_1000003607.jpg, uploads/20261227154858_1000003607.jpg, uploads/20261228203942_1000003444.jpg, uploads/20261229111508_1000003899.png
+<!-- /frog:auto -->

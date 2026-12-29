@@ -32,7 +32,7 @@
             <p>{{ post.content }}</p>
             <small>{{ post.location }} - {{ post.date_posted }}</small>
             {% if post.image_path %}
-            <img src="{{ url_for('static', filename=post.image_path.replace("uploads/", "")) }}" alt="post image">
+            <img src="{{ url_for('static', filename=post.image_path) }}" alt="post image">
             {% endif %}
         </div>
         </a>

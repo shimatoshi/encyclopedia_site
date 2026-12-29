@@ -20,7 +20,7 @@
         <hr>
         <p>{{ post.content }}</p>
         {% if post.image_path %}
-        <img src="{{ url_for('static', filename=post.image_path.replace("uploads/", "")) }}" class="detail-img" alt="{{ post.species_name }}">
+        <img src="{{ url_for('static', filename=post.image_path) }}" class="detail-img" alt="{{ post.species_name }}">
         {% endif %}
     </div>
     <br>
