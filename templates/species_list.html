@@ -1,0 +1,9 @@
+{% extends "home.html" %}
+{% block content %}
+<h1>種一覧</h1>
+<ul>
+{% for creature in creatures %}
+  <li>{{ creature.name }} (種: {{ creature.species }})</li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -89,6 +89,16 @@ def detail(post_id):
     post = Post.query.get_or_404(post_id)
     return render_template('detail.html', post=post)
 
+@app.route('/species')
+def species_list():
+    creatures = Creature.query.all()
+    posts = Post.query.order_by(Post.date_posted.desc()).all()
+    return render_template('species_list.html', creatures=creatures, posts=posts)
+
+def delete_post(post_id):
+    post = Post.query.get_or_404(post_id)
+    return render_template('detail.html', post=post)
+
 @app.route('/post/delete/<int:post_id>', methods=['POST'])
 def delete_post(post_id):
     post = Post.query.get_or_404(post_id)
