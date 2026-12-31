@@ -1,9 +1,31 @@
 {% extends "home.html" %}
 {% block content %}
 <h1>種一覧</h1>
-<ul>
-{% for creature in creatures %}
-  <li>{{ creature.name }} (種: {{ creature.species }})</li>
-{% endfor %}
-</ul>
+<div class="post-list">
+  {% for creature in creatures %}
+    {% set ns = namespace(latest_post=none) %}
+    {% for post in posts %}
+      {% if post.creature_id == creature.id %}
+        {% if ns.latest_post is none %}
+          {% set ns.latest_post = post %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+
+    <div class="species-card" style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; border-radius: 8px;">
+      <h3>{{ creature.name }}</h3>
+      <p>種名: {{ creature.species }}</p>
+      {% if ns.latest_post %}
+        <div style="font-size: 0.9em; color: #666; border-top: 1px solid #eee; padding-top: 5px;">
+          <small>最新投稿: {{ ns.latest_post.date_posted }}</small>
+          {% if ns.latest_post.image_path %}
+          <img src="{{ url_for('static', filename=ns.latest_post.image_path) }}" style="max-width: 100%; height: auto; border-radius: 4px;">
+          {% endif %}
+        </div>
+      {% else %}
+        <p style="color: #999; font-style: italic;">（まだ投稿はありません）</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
 {% endblock %}

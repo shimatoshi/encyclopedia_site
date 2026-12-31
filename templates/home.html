@@ -24,6 +24,7 @@
     </div>
     
     <p>最新の投稿一覧:</p>
+    {% block content %}{% endblock %}
     <div class="post-list">
         {% for post in posts %}
         <a href="{{ url_for('detail', post_id=post.id) }}" style="text-decoration: none; color: inherit;">

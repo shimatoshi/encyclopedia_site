@@ -91,8 +91,9 @@ def detail(post_id):
 
 @app.route('/species')
 def species_list():
-    creatures = Creature.query.all()
     posts = Post.query.order_by(Post.date_posted.desc()).all()
+    # 投稿がある種のみを取得する
+    creatures = db.session.query(Creature).join(Post).distinct().all()
     return render_template('species_list.html', creatures=creatures, posts=posts)
 
 def delete_post(post_id):
